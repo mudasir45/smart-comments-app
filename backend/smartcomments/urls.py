@@ -22,12 +22,16 @@ from rest_framework.routers import DefaultRouter
 
 # Create a router for API endpoints
 router = DefaultRouter()
+router.register(r"posts", comments_views.PostViewSet, basename="post")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/health/", comments_views.health_check, name="health-check"),
     path(
-        "api/health/", comments_views.health_check, name="health-check"
-    ),  # Health check endpoint
-    path("api/", include(router.urls)),  # API root endpoint
+        "api/posts/<int:post_id>/comments/",
+        comments_views.CommentCreateView.as_view(),
+        name="comment-create",
+    ),
     path("api/comments/", include("comments.urls")),  # Comments app URLs
+    path("api/", include(router.urls)),  # API root endpoint (includes posts router)
 ]

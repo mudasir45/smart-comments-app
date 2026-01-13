@@ -6,6 +6,7 @@ A full-stack web application built with Django REST Framework (backend) and Reac
 
 - [Prerequisites](#prerequisites)
 - [Quick Start](#quick-start)
+- [Testing the System](#testing-the-system)
 - [Project Structure](#project-structure)
 - [Common Commands](#common-commands)
 - [Troubleshooting](#troubleshooting)
@@ -65,6 +66,40 @@ docker compose exec backend python manage.py createsuperuser
 - **Backend API**: http://localhost:8000
 - **Django Admin**: http://localhost:8000/admin
 - **Health Check**: http://localhost:8000/api/health/
+
+## 🧪 Testing the System
+
+To test the comment classification logic, we've provided a comprehensive set of test comments in [`test_comments.md`](test_comments.md). This file contains:
+
+- **Safe Comments**: Examples that should NOT be flagged (polite, normal comments)
+- **Flagged Comments**: Examples that SHOULD be flagged, organized by trigger type:
+  - Profanity examples
+  - Excessive capitalization
+  - Spam keywords
+  - Multiple violations (high confidence)
+  - Repeated characters
+  - Excessive links
+
+### Quick Testing Options:
+
+1. **Via Django Admin**:
+   - Go to http://localhost:8000/admin/comments/comment/add/
+   - Copy comments from `test_comments.md`
+   - The flagged status is set automatically based on classification
+
+2. **Via API** (see `test_comments.md` for curl examples):
+   ```bash
+   curl -X POST http://localhost:8000/api/posts/1/comments/ \
+     -H "Content-Type: application/json" \
+     -d '{"text": "Great article!", "author": "Alice"}'
+   ```
+
+3. **Via Frontend**:
+   - Navigate to any post detail page
+   - Submit comments through the comment form
+   - Check the Moderator View to see flagged comments
+
+For detailed instructions and examples, see [`test_comments.md`](test_comments.md).
 
 ## 📁 Project Structure
 

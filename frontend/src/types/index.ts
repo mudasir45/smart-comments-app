@@ -1,14 +1,63 @@
 /**
- * TypeScript type definitions for the application
- * Add your interfaces and types here as the application grows
+ * TypeScript type definitions for the Smart Comments application
+ * 
+ * These interfaces match the backend Django REST Framework serializers
+ * to ensure type safety across the frontend and backend.
  */
 
-// Example placeholder types - replace with your actual types
-export interface BaseEntity {
+// ============================================================================
+// Core Data Models
+// ============================================================================
+
+/**
+ * Represents a blog post in the system.
+ * When fetching a single post, comments are included in the response.
+ */
+export interface Post {
   id: number
-  created_at?: string
-  updated_at?: string
+  title: string
+  body: string
+  created_at: string
+  comment_count: number
+  comments?: Comment[]
 }
 
-// Export all types from this file
-export type { BaseEntity }
+export interface Comment {
+  id: number
+  text: string
+  author: string
+  post: number
+  created_at: string
+  flagged: boolean
+}
+
+// ============================================================================
+// API Response Types
+// ============================================================================
+
+export interface ApiError {
+  message?: string
+  detail?: string
+  errors?: Record<string, string[]>
+  error?: string
+}
+
+export interface PaginatedResponse<T> {
+  count: number
+  next: string | null
+  previous: string | null
+  results: T[]
+}
+
+// ============================================================================
+// Form Data Types
+// ============================================================================
+export interface CommentFormData {
+  text: string
+  author: string
+}
+
+export interface PostFormData {
+  title: string
+  body: string
+}
